@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+    margin: 0;
+    background: white;
+    color: #111;
+}
+
+section {
+    padding: clamp(6px,1vw,16px);
+    --photo-width: 145px;
+    --clock-width: 50px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,min(100%,var(--photo-width)));
+    justify-content: space-between;
+    gap: clamp(4px,.8vw,17px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+a:focus-visible {
+    outline: 2px dotted #111;
+}
+
+#y2021 {
+    background: linear-gradient(90deg,#939597 50%,#F5DF4D 50%);
+    min-height: 100vh;
+}
+
+#y2022 {
+    background: #6667AB;
+    min-height: 100vh;
+}
+
+#y2023 {
+    background: #BB2649;
+    min-height: 100vh;
+}
+
+#y2024 {
+    background: #FFBE98;
+    min-height: 100vh;
+}
+
+#y2025 {
+    background: #A47864;
+    min-height: 100vh;
+}
+
+#y2026 {
+    background: #F0EEE9;
+    min-height: 100vh;
+}
+
+section[id^="y"] {
+    isolation: isolate;
+}
+
+#home {
+    background: #fff;
+    min-height: 100vh;
+}
+
+#now {
+    background: #000;
+    min-height: 100vh;
+}
+
+html:has(#now:target),html:has(main>#now:only-child) {
+    background: #000;
+}
+
+.watch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-inline: clamp(0px,calc((100% - 3 * var(--clock-width)) / 2),calc((var(--photo-width) - var(--clock-width)) / 2));
+    margin-bottom: 4px;
+}
+
+.watch-button {
+    display: grid;
+    place-items: center;
+    width: var(--clock-width);
+    height: var(--clock-width);
+}
+
+section[id^="y"] .watch-button {
+    mix-blend-mode: multiply;
+}
+
+#now .watch-button:focus-visible {
+    outline-color: white;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.toggle {
+    position: relative;
+    display: block;
+    height: 100%;
+    cursor: pointer;
+}
+
+.toggle input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.toggle input:checked + img {
+    visibility: hidden;
+}
+
+.toggle:focus-within {
+    outline: 2px dotted white;
+}
+
+#now img {
+    background: white;
+    filter: invert(1);
+}
+
+.gallery > li {
+    aspect-ratio: 1;
+    min-width: 0;
+}
+
+.gallery > li a {
+    display: block;
+    height: 100%;
+}
+
+section[id^="y"] .gallery > li a {
+    mix-blend-mode: multiply;
+}
