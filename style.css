@@ -218,5 +218,5 @@ section[id^="y"] .gallery > li a {
 }
 
 @container (max-width: 749px) {
-    #home .gallery, #now .gallery { --columns: 5; }
+    .gallery { --columns: 5; }
 }
